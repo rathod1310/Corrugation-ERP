@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production view</title>
+<style>
+:root{--page:#f4f5f6;--card:#fff;--ink:#191919;--soft:#5f6368;--line:#e3e5e8;--axis:#c2c2c2;--blue:#257de0;--orange:#f47230;--good:#006c10;--goodbg:#e5f5e7;--run:#1757ac;--runbg:#e2eefc;--wait:#5f6368;--waitbg:#eceef0;--kraft:#d3a873;--kraft2:#b98a52;--kraft3:#e8cba3;--kline:#74502a;--steel:#aeb7c0;--steel2:#7d8894;--glass:#dfe6ec}
+@media(prefers-color-scheme:dark){:root{--page:#0f1011;--card:#191919;--ink:#efefef;--soft:#a3a6aa;--line:#303030;--axis:#474747;--blue:#338ced;--orange:#e76624;--good:#53c556;--goodbg:#15301a;--run:#84b9f3;--runbg:#14283f;--wait:#a3a6aa;--waitbg:#2a2b2d;--kraft:#b98c58;--kraft2:#94693a;--kraft3:#cfa977;--kline:#f0d9ba;--steel:#6b757f;--steel2:#97a2ad;--glass:#2a3036}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 Inter,system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 24px 48px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+header .grow{flex:1 1 320px;min-width:0}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:650;text-wrap:balance}
+h2{font-size:17px;margin:0 0 2px;font-weight:650}
+p{margin:0}.soft{color:var(--soft)}.num{font-variant-numeric:tabular-nums}
+label{font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;max-width:100%}.pick{max-width:420px;min-width:0}.pick select{width:100%}
+button{cursor:pointer}button:hover{border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin-bottom:20px}
+.facts b{display:block;font-size:22px;font-weight:650;line-height:1.25}
+.bar{height:8px;border-radius:4px;background:var(--waitbg);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.line{overflow-x:auto;margin:14px -20px 0;padding:0 20px 4px}
+.track{display:flex;min-width:max-content}
+.st{width:150px;flex:1 0 150px;position:relative}
+.st svg{display:block;width:100%;height:118px}
+.st .txt{padding:10px 12px 0 4px;border-top:1px solid var(--line)}
+.st h3{font-size:14px;margin:0;font-weight:650;line-height:1.3;min-height:37px}
+.st .big{font-size:18px;font-weight:650;margin-top:4px}
+.st p{font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;margin:6px 0 4px;background:var(--waitbg);color:var(--wait)}
+.tag.done{background:var(--goodbg);color:var(--good)}.tag.running,.tag.started{background:var(--runbg);color:var(--run)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:20px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.draw{width:100%;height:auto;display:block;margin-top:12px}
+svg text{fill:var(--ink);font-family:inherit}svg .s{fill:var(--soft)}
+.split{display:flex;gap:2px;height:34px;margin:16px 0 8px}.split div{border-radius:4px;min-width:3px}
+.keys{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:14px}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+.rows{margin-top:18px;display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:9px 12px;align-items:center;font-size:14px}
+.rows .b{height:14px;background:var(--orange);border-radius:0 4px 4px 0;min-width:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th{font-weight:500;color:var(--soft);text-align:left;font-size:13px}
+td,th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}td.r,th.r{text-align:right}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.note{margin-top:14px;font-size:14px;padding:10px 12px;background:var(--waitbg);border-radius:6px}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.14);display:none;z-index:9;max-width:260px}#tip b{display:block;font-size:15px}
+.mk:hover,.mk:focus{opacity:.82;outline:none}
+#app.busy{opacity:.55}
+.moving .belt{stroke-dasharray:10 7;animation:m 1s linear infinite}@keyframes m{to{stroke-dashoffset:-17}}
+@media(prefers-reduced-motion:reduce){.moving .belt{animation:none}}
+@media(max-width:900px){.grid>*{grid-column:1/-1}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 16px 40px}}
+@media print{body{background:#fff}header button,header .pick{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="grow"><h1 id="title">Production view</h1><p class="soft" id="sub"></p></div>
+<div class="pick"><label for="job">Work order</label><select id="job"></select></div>
+<button id="refresh" type="button">Refresh</button>
+</header>
+<main id="app" aria-live="polite"><p class="soft">Loading…</p></main>
+</div><div id="tip" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const n=(v,d=0)=>Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:d});
+const doc=(t,name,label)=>name?`<a href="/desk/${t}/${encodeURIComponent(name)}">${esc(label||name)}</a>`:"";
+const when=s=>s?new Date(String(s).replace(" ","T")):null;
+const hm=d=>d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});
+const day=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const STATE={done:"Done",running:"Running now",started:"Started",waiting:"Waiting"};
+async function api(m,a={}){const r=await fetch(`/api/method/corrugation_erp.production_view.${m}?`+new URLSearchParams(a),{headers:{Accept:"application/json"}});
+ const j=await r.json().catch(()=>({}));if(!r.ok){let t="";try{t=JSON.parse(JSON.parse(j._server_messages)[0]).message}catch{}throw Error(t.replace(/<[^>]*>/g,"")||"The server did not return this job. Try Refresh.")}return j.message}
+
+/* ---- machine drawings: 162 x 118, paper enters and leaves at y=84 ---- */
+const roll=(x,y,r,c="var(--kraft)")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--kline)"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="none" stroke="var(--kline)" opacity=".4"/><circle cx="${x}" cy="${y}" r="${r*.26}" fill="var(--card)" stroke="var(--kline)"/>`;
+const cyl=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--steel)" stroke="var(--steel2)"/><circle cx="${x}" cy="${y}" r="2.5" fill="var(--steel2)"/>`;
+const belt=`<line class="belt" x1="0" y1="84" x2="162" y2="84" stroke="var(--kline)" stroke-width="3"/>`;
+const frame=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--glass)" stroke="var(--steel2)"/>`;
+const legs=(...x)=>x.map(v=>`<path d="M${v} 86V108m-6 0h12" stroke="var(--steel2)" stroke-width="2.5" fill="none"/>`).join("");
+const wave=(x,y,w,a,p)=>{let d=`M${x} ${y}`;for(let i=0;i<w/p;i++)d+=`q${p/4} ${-a} ${p/2} 0t${p/2} 0`;return d};
+const crate=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--kraft)" stroke="var(--kline)"/><path d="M${x+w/2} ${y}v${h*.35}" stroke="var(--kline)"/>`;
+const ART={
+ reels:()=>roll(44,72,34)+roll(108,80,26,"var(--kraft3)")+`<path d="M44 106h118" stroke="var(--steel2)" stroke-width="2"/><line x1="124" y1="101" x2="162" y2="84" stroke="var(--kline)" stroke-width="3"/>`,
+ corrugate:()=>legs(26,136)+frame(12,18,138,56)+cyl(46,40,15)+cyl(46,66,11)+cyl(82,46,15)+cyl(116,40,12)+cyl(116,65,12)+belt+`<path d="${wave(6,92,150,9,15)}" stroke="var(--kline)" fill="none" stroke-width="1.8"/><line x1="0" y1="98" x2="162" y2="98" stroke="var(--kline)" stroke-width="2"/>`,
+ print:()=>legs(26,136)+frame(16,14,130,62)+[["var(--blue)",48],["var(--orange)",104]].map(([c,x])=>cyl(x,34,10)+`<circle cx="${x}" cy="60" r="17" fill="var(--card)" stroke="var(--steel2)"/><path d="M${x-12} 72a17 17 0 0 0 24 0" stroke="${c}" stroke-width="5" fill="none"/><rect x="${x+14}" y="80" width="14" height="4" fill="${c}"/>`).join("")+belt,
+ glue:()=>legs(26,136)+belt+`<path d="M22 80l30-34h58l30 34z" fill="var(--kraft)" stroke="var(--kline)"/><path d="M52 46l28 34 30-34" fill="var(--kraft3)" stroke="var(--kline)"/><rect x="72" y="8" width="18" height="20" rx="3" fill="var(--steel)" stroke="var(--steel2)"/><path d="M81 28v12" stroke="var(--blue)" stroke-width="3" stroke-dasharray="4 3"/>`,
+ inspect:()=>legs(26,136)+belt+crate(44,40,56,42)+`<circle cx="104" cy="46" r="20" fill="var(--glass)" fill-opacity=".85" stroke="var(--steel2)" stroke-width="4"/><path d="M118 61l16 17" stroke="var(--steel2)" stroke-width="6" stroke-linecap="round"/><path d="M95 46l7 7 12-14" stroke="var(--good)" stroke-width="4" fill="none"/>`,
+ strap:()=>legs(26,136)+belt+[0,1,2,3,4].map(i=>`<rect x="40" y="${70-i*11}" width="82" height="11" fill="${i%2?"var(--kraft3)":"var(--kraft)"}" stroke="var(--kline)"/>`).join("")+`<path d="M62 25v57M100 25v57" stroke="var(--blue)" stroke-width="4"/>`,
+ press:()=>legs(26,136)+belt+frame(30,12,102,16)+`<path d="M60 28v22M102 28v22" stroke="var(--steel2)" stroke-width="6"/><rect x="36" y="50" width="90" height="12" rx="2" fill="var(--steel)" stroke="var(--steel2)"/><rect x="42" y="66" width="78" height="16" fill="var(--kraft)" stroke="var(--kline)"/><path d="M42 74h78" stroke="var(--kline)"/>`,
+ cut:()=>legs(26,136)+frame(24,14,114,60)+cyl(81,36,17)+cyl(81,68,13)+`<path d="M81 53l-5 8h10z" fill="var(--ink)"/>`+belt+`<path d="M108 78v14M126 78v14M144 78v14" stroke="var(--ink)" stroke-width="2"/>`,
+ stitch:()=>legs(26,136)+belt+`<path d="M96 12h34v64h-14V34H70v24h-10V20q0-8 8-8z" fill="var(--steel)" stroke="var(--steel2)"/><rect x="22" y="64" width="78" height="18" fill="var(--kraft)" stroke="var(--kline)"/><path d="M32 70h9m6 0h9m6 0h9" stroke="var(--ink)" stroke-width="2.5"/>`,
+ machine:()=>legs(26,136)+frame(24,22,114,54)+cyl(60,50,15)+cyl(102,50,15)+belt,
+ store:()=>`<path d="M8 46L81 10l73 36v62H8z" fill="var(--glass)" stroke="var(--steel2)"/>`+crate(26,78,34,30)+crate(64,78,34,30)+crate(102,78,34,30)+crate(45,50,34,28)+crate(83,50,34,28),
+ truck:()=>`<rect x="6" y="34" width="100" height="58" fill="var(--glass)" stroke="var(--steel2)"/>`+crate(14,58,28,33)+crate(44,58,28,33)+crate(74,58,28,33)+`<path d="M108 52h26l18 22v18h-44z" fill="var(--steel)" stroke="var(--steel2)"/><path d="M116 58h15l11 15h-26z" fill="var(--card)"/>`+[32,82,132].map(x=>`<circle cx="${x}" cy="96" r="11" fill="var(--ink)"/><circle cx="${x}" cy="96" r="4" fill="var(--card)"/>`).join("")};
+const pickArt=o=>{o=o.toLowerCase();for(const[k,a]of[["inspect","inspect"],["strap","strap"],["bundl","strap"],["stitch","stitch"],["print","print"],["press","press"],["dry","press"],["past","glue"],["glu","glue"],["fold","glue"],["cut","cut"],["die","cut"],["slot","cut"],["punch","cut"],["corrugat","corrugate"],["facer","corrugate"]])if(o.includes(k))return a;return"machine"};
+const station=(art,title,big,lines,tag="",run=false)=>`<div class="st${run?" moving":""}"><svg viewBox="0 0 162 118" preserveAspectRatio="none" aria-hidden="true">${ART[art]()}</svg><div class="txt"><h3>${title}</h3>${tag}<div class="big num">${big}</div>${lines.filter(Boolean).map(l=>`<p class="soft num">${l}</p>`).join("")}</div></div>`;
+
+/* ---- box drawings ---- */
+function box3d(b){const open=/half|tray$|bin/i.test(b.box_style),L=+b.length_mm,W=+b.width_mm,H=Math.max(+b.height_mm,18),k=Math.min(270/((L+W)*.866),215/((L+W)*.5+H));
+ const c=.866*k,s=.5*k,ox=190-(L-W)*c/2,oy=26+(L+W)*s+H*k,P=(x,y,z)=>`${(ox+(x-y)*c).toFixed(1)},${(oy-(L+W)*s+(x+y)*s-z*k).toFixed(1)}`;
+ const f=(p,c)=>`<polygon points="${p.join(" ")}" fill="${c}" stroke="var(--kline)" stroke-linejoin="round"/>`;
+ let g="";if(open)g+=f([P(0,0,0),P(L,0,0),P(L,0,H),P(0,0,H)],"var(--kraft2)")+f([P(0,0,0),P(0,W,0),P(0,W,H),P(0,0,H)],"var(--kraft)");
+ g+=f([P(0,W,0),P(L,W,0),P(L,W,H),P(0,W,H)],"var(--kraft)")+f([P(L,0,0),P(L,W,0),P(L,W,H),P(L,0,H)],"var(--kraft2)");
+ if(!open){g+=f([P(0,0,H),P(L,0,H),P(L,W,H),P(0,W,H)],"var(--kraft3)");if(/rsc|five/i.test(b.box_style))g+=`<polyline points="${P(0,W/2,H)} ${P(L,W/2,H)}" stroke="var(--kline)" stroke-width="2" fill="none"/>`}
+ if(b.colours){const q=(u,v)=>P(L*u,W,H*v);g+=[0,1].slice(0,b.colours).map(i=>f([q(.3,.62-i*.2),q(.7,.62-i*.2),q(.7,.5-i*.2),q(.3,.5-i*.2)],i?"var(--orange)":"var(--blue)")).join("")}
+ const mid=(a,b2)=>{const[x,y]=a.split(",").map(Number),[u,v]=b2.split(",").map(Number);return[(x+u)/2,(y+v)/2]},t=(m,dx,dy,an,s)=>`<text x="${m[0]+dx}" y="${m[1]+dy}" text-anchor="${an}" font-size="14">${s}</text>`;
+ return `<svg class="draw" viewBox="0 0 380 300" role="img" aria-label="Box ${L} by ${W} by ${b.height_mm} mm">${g}${t(mid(P(0,W,0),P(L,W,0)),-8,20,"end",`L ${n(L)}`)}${t(mid(P(L,0,0),P(L,W,0)),8,20,"start",`W ${n(W)}`)}${t(mid(P(L,0,0),P(L,0,H)),8,4,"start",`H ${n(b.height_mm)}`)}</svg>`}
+function blank(b){const BL=+b.blank_length_mm,BW=+b.blank_width_mm,st=b.box_style,two=+b.second_length_mm>0;
+ const tot=BL+(two?+b.second_length_mm+60:0),mh=Math.max(BW,+b.second_width_mm||0),k=Math.min(560/tot,260/mh),y0=34;
+ const one=(x0,bl,bw,kind)=>{let g="";const R=(x,y,w,h)=>`<rect x="${x0+x*k}" y="${y0+y*k}" width="${w*k}" height="${h*k}" fill="var(--kraft)" stroke="var(--kline)"/>`,F=(x1,y1,x2,y2)=>`<line x1="${x0+x1*k}" y1="${y0+y1*k}" x2="${x0+x2*k}" y2="${y0+y2*k}" stroke="var(--kline)" stroke-dasharray="6 4"/>`;
+  const L=+b.length_mm,W=+b.width_mm,H=+b.height_mm;
+  if(kind==="slot"){const fl=(bw-H)/(/half/i.test(st)?1:2),top=/half/i.test(st)?0:fl,J=bl-2*(L+W),xs=[J,J+L,J+L+W,J+2*L+W],ws=[L,W,L,W],gap=Math.min(8,W*.03);
+   g+=`<polygon points="${[[J,top],[0,top+H*.06],[0,top+H*.94],[J,top+H]].map(p=>`${x0+p[0]*k},${y0+p[1]*k}`).join(" ")}" fill="var(--kraft2)" stroke="var(--kline)"/>`;
+   xs.forEach((x,i)=>{const a=i?gap/2:0,e=i<3?gap/2:0;if(top)g+=R(x+a,0,ws[i]-a-e,top);g+=R(x+a,top+H,ws[i]-a-e,fl);g+=`<rect x="${x0+x*k}" y="${y0+top*k}" width="${ws[i]*k}" height="${H*k}" fill="var(--kraft)"/>`+`<text x="${x0+(x+ws[i]/2)*k}" y="${y0+(top+H/2)*k+5}" text-anchor="middle" font-size="13">${i%2?"W":"L"}</text>`});
+   g+=F(J,top,bl,top)+F(J,top+H,bl,top+H)+xs.map(x=>F(x,top,x,top+H)).join("")+`<path d="M${x0+bl*k} ${y0+top*k}v${H*k}" stroke="var(--kline)"/>`+(top?"":`<path d="M${x0+J*k} ${y0}H${x0+bl*k}" stroke="var(--kline)"/>`)}
+  else{g+=R(0,0,bl,bw);if(kind==="tray"){const d=(bl-L)/2,e=(bw-W)/2;g+=F(d,0,d,bw)+F(bl-d,0,bl-d,bw)+F(0,e,bl,e)+F(0,bw-e,bl,bw-e)}}
+  return g+`<text x="${x0+bl*k/2}" y="${y0+bw*k+22}" text-anchor="middle" font-size="14">${n(bl)} mm</text><text x="${x0+bl*k/2}" y="${y0-10}" text-anchor="middle" font-size="13" class="s">${n(bw)} mm wide</text>`};
+ const kind=/^rsc|half|overlap/i.test(st)?"slot":/tray/i.test(st)?"tray":"plain";
+ return `<svg class="draw" viewBox="0 0 600 ${Math.ceil(mh*k+70)}" role="img" aria-label="Flat sheet ${BL} by ${BW} mm">${one((600-tot*k)/2,BL,BW,kind)}${two?one((600-tot*k)/2+(BL+60)*k,+b.second_length_mm,+b.second_width_mm,kind):""}</svg>${kind==="plain"&&!/pad/i.test(st)?'<p class="soft">Outer size only. Fold lines come from the die drawing.</p>':""}`}
+function board(b){let y=22,g="",t="";b.layers.forEach((l,i)=>{const h=l.flute?46:26,cy=y+h/2;
+  if(l.flute){const p=Math.max(16,(l.height||3)*9);g+=`<path d="${wave(8,cy,Math.ceil(212/p)*p,h-6,p)}" clip-path="url(#bd)" stroke="var(--kline)" stroke-width="3.5" fill="none"/>`}else g+=`<rect x="8" y="${cy-5}" width="212" height="10" rx="1" fill="${i?"var(--kraft)":"var(--kraft3)"}" stroke="var(--kline)"/>`;
+  t+=`<text x="236" y="${cy-1}" font-size="14" font-weight="600">${esc(l.position)}${l.flute?`, ${esc(l.flute)} flute`:""}</text><text x="236" y="${cy+15}" font-size="13" class="s">${n(l.gsm)} GSM, ${n(l.bf)} BF</text>`;y+=h+8});
+ return `<svg class="draw" viewBox="0 0 400 ${y+6}" role="img" aria-label="Board layers"><clipPath id="bd"><rect x="8" y="0" width="212" height="${y}"/></clipPath>${g}${t}</svg>`}
+
+function timeline(d){const now=when(d.now),rows=d.stages.filter(s=>s.logs.length);if(!rows.length)return'<p class="soft" style="margin-top:12px">No machine time is recorded yet. It appears when operators start the job cards.</p>';
+ const all=rows.flatMap(s=>s.logs.flatMap(l=>[when(l.from_time),when(l.to_time)||now])),a=Math.min(...all),z=Math.max(...all),H=36e5,step=[.5,1,2,4,8,24,72,168].find(h=>(z-a)/H/h<=9)||336,t0=Math.floor((a+198e5)/(step*H))*step*H-198e5,t1=Math.ceil((z+198e5)/(step*H))*step*H-198e5,X=t=>210+(t-t0)/(t1-t0)*960,h=44;
+ let g="";for(let t=t0;t<=t1;t+=step*H)g+=`<line x1="${X(t)}" x2="${X(t)}" y1="22" y2="${30+rows.length*h}" stroke="var(--line)"/><text x="${X(t)}" y="14" text-anchor="middle" font-size="12" class="s">${step>=24?new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):hm(new Date(t))}</text>`;
+ rows.forEach((s,i)=>{const y=30+i*h;g+=`<text x="0" y="${y+15}" font-size="14">${esc(s.workstation)}</text><text x="0" y="${y+31}" font-size="12" class="s">planned ${n(s.time_required)} min</text>`;
+  s.logs.forEach(l=>{const f=when(l.from_time),e=when(l.to_time)||now,x=X(+f),w=Math.max(3,X(+e)-x),m=Math.round((e-f)/6e4);g+=`<rect class="mk" tabindex="0" data-v="${m} min" data-l="${esc(s.operation)}, ${hm(f)} to ${l.to_time?hm(e):"now"}, ${n(l.completed_qty)} boxes" x="${x}" y="${y+4}" width="${w}" height="22" rx="4" fill="var(--blue)"/>`+(w>60?`<text x="${x+w/2}" y="${y+20}" text-anchor="middle" font-size="12" style="fill:#fff;pointer-events:none">${m} min</text>`:"")})});
+ return `<div class="scroll"><svg class="draw" style="min-width:820px" viewBox="0 0 1210 ${36+rows.length*h}" role="img" aria-label="Machine time">${g}</svg></div>`}
+
+function render(d){const b=d.box,p=d.paper,pct=d.qty?Math.min(100,d.produced/d.qty*100):0;
+ document.title=`${d.work_order} | Production view`;$("#title").textContent=b?b.box_name:d.item_name||d.item;
+ $("#sub").innerHTML=[doc("work-order",d.work_order),esc(d.status),d.customer&&"for "+esc(d.customer),esc(d.company)].filter(Boolean).join(" &nbsp;·&nbsp; ");
+ const doneN=d.stages.filter(s=>s.state==="done").length,made=d.produced>0;
+ const st=[station("reels","Paper reels",d.reels.length?`${n(p.issued)} kg`:"None yet",[d.reels.length?`${d.reels.length} reels issued`:"Paper not issued",p.returned?`${n(p.returned)} kg returned`:""])]
+  .concat(d.stages.map(s=>station(pickArt(s.operation),esc(s.operation),`${n(s.total_completed_qty)} / ${n(s.for_quantity)}`,[s.total_time_in_mins?`${n(s.total_time_in_mins)} min, planned ${n(s.time_required)}`:`planned ${n(s.time_required)} min`,s.waste_kg?`${n(s.waste_kg,1)} kg waste`:"",doc("job-card",s.name)],`<span class="tag ${s.state}">${STATE[s.state]}</span>`,s.state==="running")),
+  station("store","Finished box store",n(d.produced),["boxes made",made&&d.sales_order?`${n(Math.max(0,d.produced-d.delivered))} still in store`:""]),d.sales_order?station("truck","Dispatched",n(d.delivered),["boxes sent to customer"]):[]);
+ const unacc=p.consumed-p.good-p.scrap_total,sum=p.good+p.scrap_total,maxS=Math.max(...p.scrap.map(s=>s.kg),1),maxR=Math.max(...d.reels.map(r=>r.kg),1);
+ $("#app").innerHTML=`
+ <section class="card facts"><div><span class="soft">Boxes made</span><b class="num">${n(d.produced)} of ${n(d.qty)}</b><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div><span class="soft">Stages finished</span><b class="num">${doneN} of ${d.stages.length}</b></div>
+ <div><span class="soft">Sales order</span><b style="font-size:17px">${doc("sales-order",d.sales_order)||"None"}</b></div><div><span class="soft">Due date</span><b>${d.due?day(when(d.due+"T00:00")):"Not set"}</b></div></section>
+ <section class="card"><h2>Production line</h2><p class="soft">Paper goes in on the left and boxes leave on the right.</p><div class="line" tabindex="0" aria-label="Production line, scrolls sideways"><div class="track">${st.join("")}</div></div></section>
+ <div class="grid">${b?`
+ <section class="card c4"><h2>The box</h2><p class="soft">${esc(b.box_style)}, internal size in mm</p>${box3d(b)}</section>
+ <section class="card c8"><h2>The flat sheet</h2><p class="soft">${b.ups} across a ${n(b.deckle_mm)} mm reel, ${n(b.trim_percent,1)}% trimmed off. Dashed lines are folds.</p>${blank(b)}</section>
+ <section class="card c5"><h2>The board</h2><p class="soft">${b.ply} ply, outside at the top. Calculated strength ${n(b.bursting_strength,1)} kg/sq cm.</p>${board(b)}</section>`:`<section class="card c12"><h2>Box drawing</h2><p class="soft">This work order has no Box Specification, so there is no box to draw. Make the BOM from a Box Specification to see it here.</p></section>`}
+ <section class="card ${b?"c7":"c12"}"><h2>Where the paper went</h2>${p.consumed?`<p class="soft">${n(p.consumed,1)} kg used on this job</p>
+ <div class="split"><div class="mk" tabindex="0" data-v="${n(p.good,1)} kg" data-l="In good boxes" style="flex:${p.good};background:var(--blue)"></div>${p.scrap_total?`<div class="mk" tabindex="0" data-v="${n(p.scrap_total,1)} kg" data-l="Weighed as waste" style="flex:${p.scrap_total};background:var(--orange)"></div>`:""}</div>
+ <div class="keys num"><span><i style="background:var(--blue)"></i>Good boxes ${n(p.good,1)} kg (${n(p.good/p.consumed*100,1)}%)</span><span><i style="background:var(--orange)"></i>Waste ${n(p.scrap_total,1)} kg (${n(p.scrap_total/p.consumed*100,1)}%)</span></div>
+ ${p.scrap.length?`<div class="rows num">${p.scrap.map(s=>`<span>${esc(s.label)}</span><div><div class="b mk" tabindex="0" data-v="${n(s.kg,1)} kg" data-l="${esc(s.label)}" style="width:${s.kg/maxS*100}%"></div></div><span>${n(s.kg,1)} kg</span>`).join("")}</div>`:""}
+ <p class="note num">${Math.abs(unacc)<.5?"Paper used matches boxes plus waste.":unacc>0?`${n(unacc,1)} kg is not accounted for. Check for waste that was not weighed.`:`Boxes plus waste come to ${n(-unacc,1)} kg more than the paper used (${n(-unacc/p.consumed*100,1)}%). Box weight is calculated, so check the waste weights.`}</p>`:`<p class="soft">Shown after finished boxes are booked.${p.issued?` ${n(p.issued,1)} kg has been issued so far.`:""}</p>`}</section>
+ <section class="card c12"><h2>Time on each machine</h2><p class="soft">${d.stages.some(s=>s.logs.length)?day(when(d.stages.find(s=>s.logs.length).logs[0].from_time)):""}</p>${timeline(d)}</section>
+ <section class="card c12"><h2>Reels used</h2>${d.reels.length?`<div class="scroll"><table class="num"><thead><tr><th></th><th>Reel</th><th>Paper</th><th>Supplier reel</th><th>Received</th><th class="r">Issued</th><th class="r">Returned</th></tr></thead><tbody>${d.reels.map(r=>{const q=8+12*Math.sqrt(r.kg/maxR);return`<tr><td style="width:52px"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">${roll(22,22,q)}</svg></td><td>${doc("batch",r.batch_no)}</td><td>${n(r.gsm)} GSM, ${n(r.bf)} BF</td><td>${esc(r.supplier_reel)}</td><td>${r.inward?day(when(r.inward+"T00:00")):""}</td><td class="r">${n(r.kg,1)} kg</td><td class="r">${r.returned?n(r.returned,1)+" kg":""}</td></tr>`}).join("")}</tbody></table></div>`:'<p class="soft">No reels are issued to this job, or the paper is not tracked by reel.</p>'}
+ ${d.fifo_exceptions.map(x=>`<p class="note">${esc(x.selected_batch)} was picked before the older ${esc(x.oldest_batch)}. ${esc(x.status)}${x.reason_code?`: ${esc(x.reason_code)}`:""}. ${doc("fifo-exception",x.name)}</p>`).join("")}</section></div>`}
+
+const tip=$("#tip"),show=(e,x,y)=>{tip.replaceChildren();const v=document.createElement("b");v.textContent=e.dataset.v;tip.append(v,e.dataset.l);tip.style.display="block";tip.style.left=Math.min(x+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-10)+"px"};
+addEventListener("pointermove",e=>{const m=e.target.closest?.(".mk");m?show(m,e.clientX,e.clientY):tip.style.display="none"});
+addEventListener("focusin",e=>{const m=e.target.closest(".mk");if(m){const r=m.getBoundingClientRect();show(m,r.left,r.top)}});addEventListener("focusout",()=>tip.style.display="none");
+let turn=0;
+async function load(){const me=++turn,w=$("#job").value;if(!w)return;$("#app").classList.add("busy");
+ try{const d=await api("get_data",{work_order:w});if(me!==turn)return;const s=$(".line")?.scrollLeft;render(d);if(s)$(".line").scrollLeft=s}
+ catch(e){if(me===turn){const q=document.createElement("p");q.className="card";q.textContent=e.message;$("#app").replaceChildren(q)}}
+ finally{if(me===turn)$("#app").classList.remove("busy")}}
+async function start(){try{const jobs=await api("get_jobs"),want=new URLSearchParams(location.search).get("work_order");
+  if(!jobs.length){$("#app").innerHTML='<p class="card">No submitted work orders yet. Submit one and it will appear here.</p>';return}
+  $("#job").replaceChildren(...jobs.map(j=>new Option(`${j.name}, ${j.item_name||j.production_item} (${j.status})`,j.name)));
+  if(want&&!jobs.some(j=>j.name===want))$("#job").add(new Option(want,want));
+  $("#job").value=want||jobs[0].name;
+  await load()}catch(e){$("#app").textContent=e.message}}
+$("#job").onchange=()=>{history.replaceState(null,"","?work_order="+encodeURIComponent($("#job").value));load()};
+$("#refresh").onclick=load;setInterval(()=>document.hidden||load(),60000);start();
+</script>
+</body></html>

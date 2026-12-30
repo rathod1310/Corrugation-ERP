@@ -1,0 +1,548 @@
+{
+ "doctype": "DocType",
+ "name": "Box Specification",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-28 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "box_name",
+   "fieldtype": "Data",
+   "label": "Box Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "opportunity",
+   "fieldtype": "Link",
+   "label": "Opportunity",
+   "options": "Opportunity"
+  },
+  {
+   "fieldname": "customer_part_no",
+   "fieldtype": "Data",
+   "label": "Customer Part No"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "default": "0",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Costing Quantity",
+   "default": "1000",
+   "reqd": 1
+  },
+  {
+   "fieldname": "production_line",
+   "fieldtype": "Select",
+   "label": "Production Line",
+   "options": "Automated\nManual",
+   "default": "Automated",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Finished Item",
+   "options": "Item",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "bom",
+   "fieldtype": "Link",
+   "label": "BOM",
+   "options": "BOM",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_2",
+   "fieldtype": "Section Break",
+   "label": "Box"
+  },
+  {
+   "fieldname": "box_style",
+   "fieldtype": "Link",
+   "label": "Box Style",
+   "options": "Box Style",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ply",
+   "fieldtype": "Select",
+   "label": "Ply",
+   "options": "3\n5\n7\n9",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "joint_type",
+   "fieldtype": "Select",
+   "label": "Joint",
+   "options": "Stitched\nGlued\nTaped\nSelf Locking",
+   "default": "Glued",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "length_mm",
+   "fieldtype": "Float",
+   "label": "Internal Length (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "width_mm",
+   "fieldtype": "Float",
+   "label": "Internal Width (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "height_mm",
+   "fieldtype": "Float",
+   "label": "Internal Height (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "print_colours",
+   "fieldtype": "Int",
+   "label": "Print Colours"
+  },
+  {
+   "fieldname": "print_area_percent",
+   "fieldtype": "Percent",
+   "label": "Printed Area %",
+   "default": "20"
+  },
+  {
+   "fieldname": "pieces_per_bundle",
+   "fieldtype": "Int",
+   "label": "Boxes per Bundle",
+   "default": "25"
+  },
+  {
+   "fieldname": "artwork",
+   "fieldtype": "Attach",
+   "label": "Artwork / Drawing"
+  },
+  {
+   "fieldname": "sec_preview",
+   "fieldtype": "Section Break",
+   "label": "Box Preview"
+  },
+  {
+   "fieldname": "box_preview",
+   "fieldtype": "HTML",
+   "label": "Box Preview",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "sec_5",
+   "fieldtype": "Section Break",
+   "label": "Board Layers (outside to inside)"
+  },
+  {
+   "fieldname": "layers",
+   "fieldtype": "Table",
+   "label": "Layers",
+   "options": "Box Specification Layer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "deckle_mm",
+   "fieldtype": "Float",
+   "label": "Reel Deckle (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec_6",
+   "fieldtype": "Section Break",
+   "label": "Calculated Size and Strength"
+  },
+  {
+   "fieldname": "blank_length_mm",
+   "fieldtype": "Float",
+   "label": "Blank Length (mm)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "blank_width_mm",
+   "fieldtype": "Float",
+   "label": "Blank Width (mm)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "second_length_mm",
+   "fieldtype": "Float",
+   "label": "Second Piece Length (mm)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "second_width_mm",
+   "fieldtype": "Float",
+   "label": "Second Piece Width (mm)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "col_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sheet_area",
+   "fieldtype": "Float",
+   "label": "Board Area (sqm / box)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "ups",
+   "fieldtype": "Int",
+   "label": "Ups Across Deckle",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "trim_percent",
+   "fieldtype": "Percent",
+   "label": "Trim Loss %",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "wastage_percent",
+   "fieldtype": "Percent",
+   "label": "Process Wastage %"
+  },
+  {
+   "fieldname": "col_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Box Weight (Kg)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross Paper (Kg)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "bursting_strength",
+   "fieldtype": "Float",
+   "label": "Calculated BS (Kg/sqcm)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "required_bs",
+   "fieldtype": "Float",
+   "label": "Required BS (Kg/sqcm)"
+  },
+  {
+   "fieldname": "sec_9",
+   "fieldtype": "Section Break",
+   "label": "Cost per Box"
+  },
+  {
+   "fieldname": "paper_cost",
+   "fieldtype": "Currency",
+   "label": "Paper",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "glue_cost",
+   "fieldtype": "Currency",
+   "label": "Glue",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "ink_cost",
+   "fieldtype": "Currency",
+   "label": "Ink",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "other_material_cost",
+   "fieldtype": "Currency",
+   "label": "Stitching and Strapping",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "conversion_cost",
+   "fieldtype": "Currency",
+   "label": "Conversion",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "col_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overhead_cost",
+   "fieldtype": "Currency",
+   "label": "Overhead",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "tooling_cost",
+   "fieldtype": "Currency",
+   "label": "Plate / Die Cost per Box"
+  },
+  {
+   "fieldname": "freight_cost",
+   "fieldtype": "Currency",
+   "label": "Freight per Box (if we bear it)"
+  },
+  {
+   "fieldname": "scrap_recovery",
+   "fieldtype": "Currency",
+   "label": "Less Scrap Recovery",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "col_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "margin_percent",
+   "fieldtype": "Percent",
+   "label": "Margin % on Cost"
+  },
+  {
+   "fieldname": "selling_price",
+   "fieldtype": "Currency",
+   "label": "Selling Price",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "sec_12",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "special_instructions",
+   "fieldtype": "Small Text",
+   "label": "Special Instructions"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Box Specification",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "field_order": [
+  "box_name",
+  "customer",
+  "opportunity",
+  "customer_part_no",
+  "col_1",
+  "revision",
+  "quantity",
+  "production_line",
+  "item",
+  "bom",
+  "sec_2",
+  "box_style",
+  "ply",
+  "joint_type",
+  "col_3",
+  "length_mm",
+  "width_mm",
+  "height_mm",
+  "col_4",
+  "print_colours",
+  "print_area_percent",
+  "pieces_per_bundle",
+  "artwork",
+  "sec_preview",
+  "box_preview",
+  "sec_5",
+  "layers",
+  "deckle_mm",
+  "sec_6",
+  "blank_length_mm",
+  "blank_width_mm",
+  "second_length_mm",
+  "second_width_mm",
+  "col_7",
+  "sheet_area",
+  "ups",
+  "trim_percent",
+  "wastage_percent",
+  "col_8",
+  "net_weight",
+  "gross_weight",
+  "bursting_strength",
+  "required_bs",
+  "sec_9",
+  "paper_cost",
+  "glue_cost",
+  "ink_cost",
+  "other_material_cost",
+  "conversion_cost",
+  "col_10",
+  "overhead_cost",
+  "tooling_cost",
+  "freight_cost",
+  "scrap_recovery",
+  "col_11",
+  "total_cost",
+  "margin_percent",
+  "selling_price",
+  "sec_12",
+  "special_instructions",
+  "amended_from"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Manufacturing User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "BOX-SPEC-.#####",
+ "naming_rule": "Expression",
+ "is_submittable": 1,
+ "title_field": "box_name",
+ "show_title_field_in_link": 0,
+ "search_fields": "box_name,customer,box_style"
+}

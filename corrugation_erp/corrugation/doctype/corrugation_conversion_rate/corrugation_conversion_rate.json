@@ -1,0 +1,63 @@
+{
+ "doctype": "DocType",
+ "name": "Corrugation Conversion Rate",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "production_line",
+   "fieldtype": "Select",
+   "label": "Production Line",
+   "options": "Automated\nManual",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "conversion_rate_per_kg",
+   "fieldtype": "Currency",
+   "label": "Conversion Cost / Kg",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "overhead_percent",
+   "fieldtype": "Percent",
+   "label": "Overhead %",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "wastage_percent",
+   "fieldtype": "Percent",
+   "label": "Standard Wastage %",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "routing",
+   "fieldtype": "Link",
+   "label": "Default Routing",
+   "options": "Routing",
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "production_line",
+  "conversion_rate_per_kg",
+  "overhead_percent",
+  "wastage_percent",
+  "routing"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,68 @@
+{
+ "doctype": "DocType",
+ "name": "Production Wastage Item",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "scrap_item",
+   "fieldtype": "Link",
+   "label": "Scrap Type",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (Kg)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Reason",
+   "options": "Deckle Trim\nSplice / Reel Change\nWarp / Delamination\nPrint Setup\nPrint Defect\nDie / Slot Waste\nCore\nMachine Jam\nHandling Damage\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Recovery Rate",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Recovery Value",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  }
+ ],
+ "field_order": [
+  "scrap_item",
+  "weight_kg",
+  "reason",
+  "rate",
+  "amount"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

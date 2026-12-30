@@ -1,0 +1,274 @@
+{
+ "doctype": "DocType",
+ "name": "Vehicle Gate Entry",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Inward\nOutward",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle_no",
+   "fieldtype": "Data",
+   "label": "Vehicle No",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver"
+  },
+  {
+   "fieldname": "driver_phone",
+   "fieldtype": "Data",
+   "label": "Driver Phone"
+  },
+  {
+   "fieldname": "transporter",
+   "fieldtype": "Link",
+   "label": "Transporter",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "Purchase Receipt\nSales Dispatch\nPurchase Return\nSales Return\nScrap Sale\nReturnable Gate Pass\nNon-returnable Gate Pass\nVisitor / Other",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "in_time",
+   "fieldtype": "Datetime",
+   "label": "Gate In",
+   "default": "Now",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "out_time",
+   "fieldtype": "Datetime",
+   "label": "Gate Out",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "turnaround_minutes",
+   "fieldtype": "Float",
+   "label": "Turnaround (min)",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "sec_2",
+   "fieldtype": "Section Break",
+   "label": "Reference"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Document",
+   "options": "reference_doctype",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "challan_no",
+   "fieldtype": "Data",
+   "label": "Challan / Invoice No"
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "material",
+   "fieldtype": "Small Text",
+   "label": "Material"
+  },
+  {
+   "fieldname": "declared_qty",
+   "fieldtype": "Float",
+   "label": "Declared Qty"
+  },
+  {
+   "fieldname": "verified_qty",
+   "fieldtype": "Float",
+   "label": "Verified Qty"
+  },
+  {
+   "fieldname": "expected_return",
+   "fieldtype": "Date",
+   "label": "Expected Return"
+  },
+  {
+   "fieldname": "sec_4",
+   "fieldtype": "Section Break",
+   "label": "Weighbridge"
+  },
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "label": "Gross (Kg)"
+  },
+  {
+   "fieldname": "tare_weight",
+   "fieldtype": "Float",
+   "label": "Tare (Kg)"
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net (Kg)",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "col_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exception_reason",
+   "fieldtype": "Small Text",
+   "label": "Exception Reason"
+  },
+  {
+   "fieldname": "exception_approved_by",
+   "fieldtype": "Link",
+   "label": "Exception Approved By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "security_guard",
+   "fieldtype": "Data",
+   "label": "Security Guard"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Vehicle Gate Entry",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "field_order": [
+  "direction",
+  "company",
+  "vehicle_no",
+  "driver_name",
+  "driver_phone",
+  "transporter",
+  "col_1",
+  "purpose",
+  "in_time",
+  "out_time",
+  "turnaround_minutes",
+  "sec_2",
+  "reference_doctype",
+  "reference_name",
+  "challan_no",
+  "col_3",
+  "material",
+  "declared_qty",
+  "verified_qty",
+  "expected_return",
+  "sec_4",
+  "gross_weight",
+  "tare_weight",
+  "net_weight",
+  "col_5",
+  "exception_reason",
+  "exception_approved_by",
+  "security_guard",
+  "amended_from"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "GATE-.YYYY.-.#####",
+ "naming_rule": "Expression",
+ "is_submittable": 1
+}

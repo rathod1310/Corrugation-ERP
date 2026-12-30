@@ -1,0 +1,55 @@
+{
+ "doctype": "DocType",
+ "name": "Glue Formulation Item",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Ingredient",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qty_per_100_kg",
+   "fieldtype": "Float",
+   "label": "Kg per 100 Kg Glue",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Mixing Step",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "instruction",
+   "fieldtype": "Data",
+   "label": "Instruction",
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "item_code",
+  "qty_per_100_kg",
+  "sequence",
+  "instruction"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,193 @@
+{
+ "doctype": "DocType",
+ "name": "Plate and Die",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "tool_id",
+   "fieldtype": "Data",
+   "label": "Tool ID",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tool_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Printing Plate\nCutting Die",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "box_specification",
+   "fieldtype": "Link",
+   "label": "Box Specification",
+   "options": "Box Specification",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "label": "Ink / Pantone"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dimensions",
+   "fieldtype": "Data",
+   "label": "Dimensions"
+  },
+  {
+   "fieldname": "storage_location",
+   "fieldtype": "Data",
+   "label": "Storage Location",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nUnder Maintenance\nRetired",
+   "default": "Active",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "design_revision",
+   "fieldtype": "Data",
+   "label": "Design Reference"
+  },
+  {
+   "fieldname": "sec_2",
+   "fieldtype": "Section Break",
+   "label": "Life"
+  },
+  {
+   "fieldname": "life_impressions",
+   "fieldtype": "Int",
+   "label": "Rated Life (Impressions)"
+  },
+  {
+   "fieldname": "used_impressions",
+   "fieldtype": "Int",
+   "label": "Used Impressions",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "next_maintenance_at",
+   "fieldtype": "Int",
+   "label": "Maintenance Due at (Impressions)"
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_maintenance_date",
+   "fieldtype": "Date",
+   "label": "Last Maintenance"
+  },
+  {
+   "fieldname": "condition_notes",
+   "fieldtype": "Small Text",
+   "label": "Condition"
+  },
+  {
+   "fieldname": "sec_4",
+   "fieldtype": "Section Break",
+   "label": "Usage"
+  },
+  {
+   "fieldname": "usage_log",
+   "fieldtype": "Table",
+   "label": "Usage Log",
+   "options": "Tool Usage Log"
+  }
+ ],
+ "field_order": [
+  "tool_id",
+  "tool_type",
+  "customer",
+  "box_specification",
+  "colour",
+  "col_1",
+  "dimensions",
+  "storage_location",
+  "status",
+  "design_revision",
+  "sec_2",
+  "life_impressions",
+  "used_impressions",
+  "next_maintenance_at",
+  "col_3",
+  "last_maintenance_date",
+  "condition_notes",
+  "sec_4",
+  "usage_log"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1
+  },
+  {
+   "role": "Manufacturing User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:tool_id",
+ "naming_rule": "By fieldname"
+}

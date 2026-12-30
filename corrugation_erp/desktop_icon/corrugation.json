@@ -1,0 +1,22 @@
+{
+ "app": "corrugation_erp",
+ "creation": "2026-12-26 12:00:00",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "box",
+ "icon_type": "Link",
+ "idx": 0,
+ "label": "Corrugation",
+ "link": "/desk/corrugation",
+ "link_to": "Corrugation",
+ "link_type": "Workspace Sidebar",
+ "modified": "2026-12-26 17:27:23.485827",
+ "modified_by": "Administrator",
+ "name": "Corrugation",
+ "owner": "Administrator",
+ "restrict_removal": 0,
+ "roles": [],
+ "sidebar": "Corrugation",
+ "standard": 1
+}

@@ -1,0 +1,22 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-26 12:00:00",
+ "modified": "2026-12-26 18:00:00",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Print Format",
+ "name": "Trip Sheet",
+ "doc_type": "Delivery Trip",
+ "module": "Corrugation",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "<h3>Trip Sheet {{ doc.name }}</h3><div>{{ doc.company }}</div>\n<table class=\"table table-bordered\"><tr><td>Vehicle</td><td><b>{{ doc.vehicle }}</b> ({{ doc.corr_ownership }}, {{ doc.corr_vehicle_type or \"\" }})</td><td>Driver</td><td>{{ doc.driver_name or \"\" }}</td></tr>\n<tr><td>Departure</td><td>{{ doc.get_formatted(\"departure_time\") }}</td><td>Route</td><td>{{ doc.corr_route or \"\" }}</td></tr><tr><td>Load / Capacity</td><td>{{ doc.corr_total_weight }} / {{ doc.corr_capacity_kg }} Kg</td><td>LR No</td><td>{{ doc.corr_lr_no or \"\" }}</td></tr>\n{% if doc.corr_ownership == \"Own\" %}<tr><td>Start Odometer</td><td>{{ doc.corr_start_odometer or \"\" }}</td><td>End Odometer</td><td>{{ doc.corr_end_odometer or \"\" }}</td></tr>{% else %}<tr><td>Transporter</td><td colspan=\"3\">{{ doc.corr_transporter or \"\" }}</td></tr>{% endif %}</table>\n<table class=\"table table-bordered\"><tr><th>#</th><th>Customer</th><th>Challan</th><th>Address</th><th>Kg</th><th>Freight Term</th><th>Received by / Sign</th></tr>{% for s in doc.delivery_stops %}<tr><td>{{ s.idx }}</td><td>{{ s.customer }}</td><td>{{ s.delivery_note or \"\" }}</td><td>{{ s.customer_address or \"\" }}</td><td>{{ s.corr_weight_kg }}</td><td>{{ s.corr_freight_term or \"\" }}</td><td>{{ s.corr_received_by or \"\" }}</td></tr>{% endfor %}</table>",
+ "disabled": 0,
+ "font_size": 10,
+ "margin_top": 8,
+ "margin_bottom": 8,
+ "margin_left": 8,
+ "margin_right": 8
+}

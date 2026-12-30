@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Box making process</title>
+<style>
+:root{color-scheme:light;--kraft:#d9a765;--kraft2:#bd8646;--kraft3:#efcf9f;--line:#5b3a17;--ink:#2a1a0a;--blue:#1d4ed8;--soft:#6a5844}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.01em}
+h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.1;font-weight:800}p{margin:0}
+.top{background:var(--kraft)}.lead{font-size:18px;margin:10px 0 22px}
+.play{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#fff;border-radius:14px;overflow:hidden}
+.pic{background:#dcebf7;display:flex}.pic svg{width:100%;height:auto;display:block;align-self:center}
+.say{padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;gap:12px}
+.grp{font-weight:650;color:var(--blue)}.say .t{font-size:18px}
+dl{margin:4px 0 0;display:grid;gap:0}dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #e6dccd;padding:9px 0;align-items:baseline}
+dt{color:var(--soft)}dd{margin:0;font-weight:750;font-size:18px;text-align:right}
+.ctl{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ctl button{min-height:46px;border-radius:9px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-weight:650}
+.ctl #play{background:var(--blue);border-color:var(--blue);color:#fff;flex:1}
+.rail{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:16px}
+.rail button{border:0;background:none;padding:6px 2px;min-height:44px;font-size:14px;line-height:1.2;text-align:center;display:flex;flex-direction:column;justify-content:flex-start}
+.rail i{display:block;flex:none;width:100%;height:8px;border-radius:4px;background:#a8763a;margin-bottom:7px}
+.rail .past i{background:var(--ink)}.rail [aria-current] i{background:var(--blue)}.rail [aria-current]{font-weight:750}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 22px}
+.flow button{border:0;background:none;padding:0;text-align:left;position:relative;display:flex;flex-direction:column;justify-content:flex-start}
+.flow svg{width:100%;height:auto;display:block;background:#dcebf7;border-radius:10px}
+.flow b{display:block;margin-top:9px;font-size:17px;line-height:1.25}.flow span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
+.flow button:not(:last-child)::after{content:"";position:absolute;right:-17px;top:calc(30% - 7px);border:7px solid transparent;border-left:10px solid var(--blue);border-right:0}
+.flow button:hover b{color:var(--blue)}
+.dark{background:var(--ink);color:#fff}.ck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.ck strong{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.1;color:var(--kraft3)}.ck b{display:block;margin:6px 0 2px;font-size:17px}.ck p{color:#dccbb5;font-size:15.5px}
+.note{font-size:14px;color:var(--soft);margin-top:26px}
+@media(min-width:1001px){.flow button:nth-child(5n)::after{display:none}}@media(min-width:761px) and (max-width:1000px){.flow button:nth-child(3n)::after{display:none}}@media(max-width:760px){.flow button:nth-child(2n)::after{display:none}}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.ck{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.rail button{font-size:12px;padding-inline:0}}
+@media(max-width:400px){.ctl button{padding:0 11px}}
+.spin{animation:s 5s linear infinite;transform-box:fill-box;transform-origin:center}.slide{animation:l 2.4s ease-in-out infinite alternate}.bob{animation:b 1s ease-in-out infinite alternate}
+@keyframes s{to{transform:rotate(360deg)}}@keyframes l{from{transform:translateX(-7px)}to{transform:translateX(9px)}}@keyframes b{to{transform:translateY(-2px)}}
+.flow .spin,.flow .slide,.flow .bob{animation:none}
+@media(prefers-reduced-motion:reduce){.spin,.slide,.bob{animation:none}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="in">
+<h1>From paper reel to delivered box</h1>
+<p class="lead">Follow one order of 5,000 cartons through the whole factory, all in one system.</p>
+<div class="play"><div class="pic" id="pic"></div>
+<div class="say"><div id="say" aria-live="polite" style="display:grid;gap:10px"></div>
+<div class="ctl"><button id="prev">Back</button><button id="play">Play the flow</button><button id="next">Next</button></div></div></div>
+<nav class="rail" id="rail" aria-label="Steps"></nav>
+</div></section>
+<section class="band"><div class="in">
+<h2>The whole flow at a glance</h2><div class="flow" id="flow"></div>
+</div></section>
+<section class="band dark"><div class="in">
+<h2>What the system watches for you</h2>
+<div class="ck">
+<div><strong>Oldest first</strong><b>Paper reels</b><p>If someone skips an older reel, the system asks for approval.</p></div>
+<div><strong>8 of 8</strong><b>Reels tested</b><p>Paper quality is recorded when each reel comes in.</p></div>
+<div><strong>335 kg</strong><b>Waste weighed</b><p>Waste is recorded by machine, compared with a target, then baled and sold.</p></div>
+<div><strong>Reel to box</strong><b>Full tracking</b><p>For any order, see which paper reels were used to make it.</p></div>
+</div></div></section>
+<section class="band" style="padding-block:0 28px"><div class="in"><p class="note">Sample order. Customer names and figures are for demonstration only.</p></div></section>
+<script>
+{
+const L='stroke="#5b3a17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',K='#d9a765',K2='#bd8646',K3='#efcf9f',B='#1d4ed8',M='#8795a3',M2='#5f6d7a',M3='#c3ced8';
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`,P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const T=(x,y,t,s=15,f='#2a1a0a',a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}" text-anchor="${a}" font-family="Inter,Segoe UI,system-ui,sans-serif">${t}</text>`;
+const S=b=>`<svg viewBox="0 0 480 300" aria-hidden="true">${R(0,238,480,62,'#b9c4ce')}${R(0,238,480,5,'#9aa8b5')}${b}</svg>`;
+const reel=(x,y,r,c=K,spin='spin')=>`<g class="${spin}">${C(x,y,r,c,L)}${C(x,y,r*.76,'none','stroke="#5b3a17" stroke-opacity=".35" stroke-width="1.5"')}${C(x,y,r*.52,'none','stroke="#5b3a17" stroke-opacity=".35" stroke-width="1.5"')}${C(x,y,r*.26,'#fff',L)}${P(`M${x} ${y-r*.26}V${y-r*.98}`,'none','stroke="#5b3a17" stroke-opacity=".5" stroke-width="1.5"')}</g>`;
+/* closed carton: front w x h, side depth d, bottom at y */
+const box=(x,y,w,h,d,pr=1)=>{const e=d*.5;return P(`M${x} ${y-h}l${d} ${-e}h${w}l${-d} ${e}z`,K3,L)+P(`M${x+w} ${y}v${-h}l${d} ${-e}v${h}z`,K2,L)+R(x,y-h,w,h,K,L)+P(`M${x+w*.44} ${y-h}l${d} ${-e}h${w*.12}l${-d} ${e}z`,'#fff7e8','fill-opacity=".8"')+(pr?R(x+w*.16,y-h*.66,w*.68,h*.2,B)+R(x+w*.16,y-h*.34,w*.4,h*.09,'#c62f2f'):'')};
+const belt=(x,w,y=206)=>R(x,y,w,12,M2,'rx="6"')+[...Array(Math.round(w/34))].map((_,i)=>C(x+17+i*34,y+6,3.4,M3)).join('')+R(x+14,y+12,7,238-y-12,M)+R(x+w-21,y+12,7,238-y-12,M);
+const man=(x,c=B)=>C(x,136,13,'#c98d62')+P(`M${x-14} 132a14 14 0 0 1 28 0z`,'#ffd23f')+R(x-15,151,30,46,c,'rx="8"')+R(x-12,194,10,44,'#33404d')+R(x+2,194,10,44,'#33404d');
+const wheel=(x,y)=>`<g class="spin">${C(x,y,17,'#2b333b')}${C(x,y,8,M3)}${R(x-1.5,y-8,3,16,M2)}</g>`;
+const truck=(load,c)=>`<g class="bob">${load}${R(40,206,300,10,M2)}${P('M344 216V122h52q8 0 12 8l20 42q4 6 4 14v30z',c)}${P('M362 134h32l18 38h-50z','#e9f4fc')}${R(422,196,14,8,'#ffd23f')}</g>`+wheel(92,222)+wheel(134,222)+wheel(384,222);
+const tick=(x,y,r=17)=>C(x,y,r,'#15803d')+P(`M${x-r*.45} ${y}l${r*.33} ${r*.36} ${r*.6} ${-r*.7}`,'none','stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"');
+const wave=(x,y,n,s=14,a=7)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=`q${s/2} ${i%2?a*2:-a*2} ${s} 0`;return P(d,'none','stroke="#8a5a22" stroke-width="3"')};
+const blank=(x,y,k,pr)=>{const p=[62,46,62,46];let s='',cx=x;p.forEach((w,i)=>{w*=k;s+=R(cx,y,w,60*k,K,L)+R(cx+2,y-23*k,w-4,23*k,K3,L)+R(cx+2,y+60*k,w-4,23*k,K3,L);if(pr&&i%2==0)s+=R(cx+w*.16,y+18*k,w*.68,13*k,B)+R(cx+w*.16,y+38*k,w*.4,6*k,'#c62f2f');cx+=w});return s};
+const scene=[
+()=>S(R(24,34,270,176,'#fff','stroke="#9aa8b5" stroke-width="2"')+blank(48,96,1,0)+P('M48 56h62M48 51v10M110 51v10','none','stroke="#1d4ed8" stroke-width="2"')+T(79,49,'400 mm',13,B)+P('M278 96v60M273 96h10M273 156h10','none','stroke="#1d4ed8" stroke-width="2"')+T(160,200,'5 ply box design',14)+box(324,238,92,84,40)),
+()=>S(R(150,186,300,12,'#7a4f22')+R(168,198,10,40,'#7a4f22')+R(424,198,10,40,'#7a4f22')+man(92)+R(98,157,76,9,'#c98d62','rx="4"')+box(186,186,46,42,18)+box(268,186,46,42,18)+box(350,186,46,42,18)+R(186,34,212,82,'#fff','rx="8" stroke="#9aa8b5" stroke-width="2"')+T(206,68,'Order confirmed',16,'#2a1a0a','start')+T(206,96,'5,000 boxes',20,B,'start')+tick(372,90)),
+()=>S(truck(R(40,78,8,128,M2)+[84,158,232,304].map((x,i)=>reel(x,170,36,[K,K3,K2,K][i],'')).join('')+[121,195,269].map((x,i)=>reel(x,108,36,[K3,K,K3][i],'')).join(''),'#c62f2f')),
+()=>S(R(24,40,200,8,M2)+R(24,132,200,8,M2)+R(24,40,8,198,M2)+R(216,40,8,198,M2)+[72,128,184].map((x,i)=>reel(x,105,26,[K,K3,K2][i],'')).join('')+[72,128,184].map((x,i)=>reel(x,211,26,[K2,K,K3][i],'')).join('')+R(262,222,130,16,M2,'rx="3"')+reel(327,170,52,K,'')+R(400,92,10,146,M)+R(362,52,92,46,'#17212b','rx="6"')+T(408,83,'447 kg',20,'#7dffa8')+P('M296 122l-20 -22h-46v-26h62l12 46z','#fff','stroke="#1d4ed8" stroke-width="2"')+T(261,92,'Reel 1',13,B)),
+()=>S(reel(58,72,34,K3)+reel(58,150,34,K)+reel(58,214,24,K2)+P('M86 50L196 128M92 150L196 150M80 224L196 172','none','stroke="#bd8646" stroke-width="5"')+R(186,70,126,168,M,'rx="8"')+R(186,70,126,26,M2,'rx="8"')+`<g class="spin">${C(228,132,25,M3,'stroke="#5f6d7a" stroke-width="3" stroke-dasharray="7 5"')}</g><g class="spin">${C(228,186,25,M3,'stroke="#5f6d7a" stroke-width="3" stroke-dasharray="7 5"')}</g>`+T(282,164,'Glue',14,'#fff')+belt(312,158)+`<g class="slide">${R(316,172,140,5,K2)}${wave(316,181,10,14,4)}${R(316,185,140,5,K2)}${wave(316,194,10,14,4)}${R(316,199,140,5,K2)}</g>`),
+()=>S(belt(20,440)+R(28,196,120,8,K,L)+R(168,64,150,142,'#2f5fd0','rx="8"')+R(180,80,126,112,'#dfe7ef','rx="4"')+`<g class="spin">${C(214,112,24,B)}${R(210,90,8,44,'#fff')}</g><g class="spin">${C(272,112,24,'#c62f2f')}${R(268,90,8,44,'#fff')}</g>`+C(214,164,20,M)+C(272,164,20,M)+R(180,186,126,6,K)+`<g class="slide">${blank(330,146,.53,1)}</g>`+T(243,54,'2 colour print',15)),
+()=>S(belt(20,440)+blank(26,152,.5,1)+P('M150 136h26m-8 -8l8 8 -8 8','none','stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"')+R(166,56,130,30,M2,'rx="6"')+R(222,86,18,34,M)+P('M224 120h14l-7 14z','#fff',L)+P('M196 206v-52l34 -14v52zM230 192v-52l40 14v52z',K,L)+P('M270 206v-52l12 5v43z','#fff7e8',L)+P('M302 136h26m-8 -8l8 8 -8 8','none','stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"')+`<g class="slide">${box(350,206,62,58,26)}</g>`),
+()=>S(R(20,186,190,12,'#7a4f22')+R(36,198,9,40,'#7a4f22')+R(186,198,9,40,'#7a4f22')+box(66,186,78,70,32)+C(130,118,32,'#e9f4fc','fill-opacity=".75" stroke="#33404d" stroke-width="7"')+P('M154 142l28 30','none','stroke="#33404d" stroke-width="10" stroke-linecap="round"')+tick(130,118,15)+[0,1,2,3,4,5,6,7,8].map(i=>R(270,220-i*17,150,15,i%2?K3:K,L)).join('')+R(262,236,166,8,'#7a4f22')+R(304,84,7,151,B)+R(380,84,7,151,B)+T(345,66,'25 in a bundle',15)),
+()=>S(R(0,270,480,30,'#59656f')+[20,130,240,350].map(x=>R(x,283,60,4,'#fff')).join('')+truck(R(40,70,296,136,'#fff','stroke="#5f6d7a" stroke-width="3"')+[0,1,2,3].map(i=>box(54+i*66,200,48,48,14)+box(54+i*66,144,48,46,14)).join(''),B)),
+()=>S(R(54,28,190,206,'#fff','rx="6" stroke="#9aa8b5" stroke-width="2"')+T(74,60,'Tax invoice',18,'#2a1a0a','start')+[82,102,122].map(y=>R(74,y,90,7,'#d5dde4')+R(190,y,34,7,'#d5dde4')).join('')+R(74,142,150,2,'#5f6d7a')+T(74,166,'3,000 boxes',14,'#2a1a0a','start')+T(74,188,'₹1,34,131',18,B,'start')+`<g transform="rotate(-10 188 212)">${R(148,196,82,30,'#fff','rx="5" stroke="#15803d" stroke-width="3"')}${T(189,217,'PAID',18,'#15803d')}</g>`+[0,1,2,3].map(i=>`<ellipse cx="350" cy="${224-i*13}" rx="46" ry="13" fill="#ffd23f" stroke="#a87400" stroke-width="2"/>`).join('')+C(350,120,40,'#ffd23f','stroke="#a87400" stroke-width="3"')+T(350,136,'₹',44,'#7a5200'))
+];
+const steps=[
+["Box design","Order","The customer asks for a box. The system works out the sheet size, paper, strength and price.",[["Box size","400 × 300 × 300 mm"],["Board","5 ply"],["Print","2 colours"]],"Size, paper and price worked out"],
+["Sample and order","Order","The customer approves a sample, then the order is confirmed.",[["Samples approved","3"],["Order","5,000 boxes"],["Value with GST","₹2,23,551"]],"Sample approved, order confirmed"],
+["Buy paper","Paper","Paper reels are ordered from the mill for this job.",[["Reels received","8"],["Came in","2 deliveries"],["Dates","7 and 9 Dec"]],"Reels ordered from the mill"],
+["Receive and test","Paper","Each reel is weighed, tested and given its own number.",[["Paper received","3,774 kg"],["Reels passed","8 of 8"],["Tracked by","Reel number"]],"Every reel weighed and tested"],
+["Corrugation","Factory","Five layers of paper are waved, glued and pressed into strong board.",[["Paper layers","5"],["Machine time","70 minutes"],["Reel use","Oldest first"]],"Paper becomes strong board"],
+["Print and cut","Factory","The board is printed, then cut into the shape of the box.",[["Boxes printed","5,000"],["Machine time","90 minutes"],["Boxes per sheet","2"]],"Printed and cut to shape"],
+["Fold and glue","Factory","The flat board is folded and the joint is glued.",[["Boxes made","5,000"],["Machine time","85 minutes"],["Joint","Glued"]],"Flat board becomes a box"],
+["Check and bundle","Factory","Boxes are checked, then tied into bundles and moved to the box store.",[["Boxes per bundle","25"],["Bundles","200"],["Production finished","Same day, 3:20 pm"]],"Checked and tied in bundles"],
+["Dispatch","Delivery","Boxes are loaded, passed at the gate and sent to the customer.",[["Truck 1, own","3,000 boxes"],["Truck 2, hired","2,000 boxes"],["Total weight","3,480 kg"]],"Loaded and sent by truck"],
+["Bill and payment","Delivery","The bill is made from the delivery, and payments are recorded against it.",[["Bills made","2"],["First bill","Fully paid"],["Second bill","Part paid"]],"Bill sent, payment recorded"]
+];
+const $=i=>document.getElementById(i);let n=0,tm=null;
+$('rail').innerHTML=steps.map((s,i)=>`<button data-i="${i}"><i></i>${s[0]}</button>`).join('');
+$('flow').innerHTML=steps.map((s,i)=>`<button data-i="${i}">${scene[i]()}<b>${i+1}. ${s[0]}</b><span>${s[4]}</span></button>`).join('');
+const show=i=>{n=(i+steps.length)%steps.length;const s=steps[n];$('pic').innerHTML=scene[n]();
+$('say').innerHTML=`<p class="grp">${s[1]}, step ${n+1} of ${steps.length}</p><h3>${s[0]}</h3><p class="t">${s[2]}</p><dl>${s[3].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`;
+[...$('rail').children].forEach((b,j)=>{b.className=j<n?'past':'';j===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})};
+const stop=()=>{clearInterval(tm);tm=null;$('play').textContent='Play the flow'};
+$('play').onclick=()=>{if(tm)return stop();if(n===steps.length-1)show(0);$('play').textContent='Pause';tm=setInterval(()=>{show(n+1);if(n===steps.length-1)stop()},4500)};
+$('prev').onclick=()=>{stop();show(n-1)};$('next').onclick=()=>{stop();show(n+1)};
+$('rail').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i)}};
+$('flow').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(n+1)}if(e.key==='ArrowLeft'){stop();show(n-1)}});
+show(4);show(0);
+}
+</script>
+</body>
+</html>

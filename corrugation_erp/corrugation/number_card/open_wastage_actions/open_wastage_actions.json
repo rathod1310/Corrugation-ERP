@@ -1,0 +1,21 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-26 12:00:00",
+ "modified": "2026-12-26 18:00:00",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Number Card",
+ "name": "Open Wastage Actions",
+ "label": "Open Wastage Actions",
+ "document_type": "Production Wastage",
+ "function": "Count",
+ "filters_json": "[[\"Production Wastage\", \"closure_status\", \"=\", \"Open\"], [\"Production Wastage\", \"docstatus\", \"=\", 1]]",
+ "dynamic_filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Corrugation",
+ "type": "Document Type",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily"
+}

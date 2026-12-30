@@ -1,0 +1,22 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-26 12:00:00",
+ "modified": "2026-12-26 18:00:00",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Print Format",
+ "name": "Reel Label",
+ "doc_type": "Batch",
+ "module": "Corrugation",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "<div style=\"width:95mm;border:1px solid #000;padding:4mm;font-family:Arial\">\n<table style=\"width:100%\"><tr><td style=\"vertical-align:top\"><div style=\"font-size:18px;font-weight:bold\">{{ doc.name }}</div><div>{{ doc.item }}</div>\n<div style=\"font-size:16px;margin-top:6px\"><b>{{ doc.corr_gsm or \"\" }}</b> GSM &nbsp; <b>{{ doc.corr_bf or \"\" }}</b> BF &nbsp; <b>{{ doc.corr_deckle_mm or \"\" }}</b> mm</div></td>\n<td style=\"text-align:right\"><img style=\"width:26mm\" src=\"data:image/png;base64,{{ get_qr_code(doc.name, scale=4) }}\"></td></tr></table>\n<table style=\"width:100%;font-size:12px\"><tr><td>Weight: <b>{{ doc.corr_inward_weight or \"\" }} Kg</b></td><td>Inward: <b>{{ frappe.format(doc.corr_inward_date, \"Date\") if doc.corr_inward_date else \"\" }}</b></td></tr>\n<tr><td>Supplier: {{ doc.supplier or \"\" }}</td><td>Supplier reel: {{ doc.corr_supplier_reel_no or \"\" }}</td></tr><tr><td>Rack: <b>{{ doc.corr_location or \"\" }}</b></td><td>Quality: {{ doc.corr_quality_status or \"\" }}</td></tr></table></div>",
+ "disabled": 0,
+ "font_size": 10,
+ "margin_top": 8,
+ "margin_bottom": 8,
+ "margin_left": 8,
+ "margin_right": 8
+}

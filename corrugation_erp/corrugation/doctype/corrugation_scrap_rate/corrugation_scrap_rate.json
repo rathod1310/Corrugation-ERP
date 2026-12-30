@@ -1,0 +1,41 @@
+{
+ "doctype": "DocType",
+ "name": "Corrugation Scrap Rate",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "scrap_item",
+   "fieldtype": "Link",
+   "label": "Scrap Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recovery_rate",
+   "fieldtype": "Currency",
+   "label": "Recovery Rate / Kg",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "scrap_item",
+  "recovery_rate"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

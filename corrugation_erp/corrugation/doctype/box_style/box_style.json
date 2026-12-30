@@ -1,0 +1,160 @@
+{
+ "doctype": "DocType",
+ "name": "Box Style",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "style_name",
+   "fieldtype": "Data",
+   "label": "Box Style",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "fefco_code",
+   "fieldtype": "Data",
+   "label": "FEFCO Code",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sales_order_style",
+   "fieldtype": "Data",
+   "label": "Matching Style on Sales Order"
+  },
+  {
+   "fieldname": "needs_die",
+   "fieldtype": "Check",
+   "label": "Needs Cutting Die"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach",
+   "label": "Style Drawing"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "sec_2",
+   "fieldtype": "Section Break",
+   "label": "Blank Size Formulas (mm)"
+  },
+  {
+   "fieldname": "blank_length_formula",
+   "fieldtype": "Data",
+   "label": "Blank Length",
+   "reqd": 1
+  },
+  {
+   "fieldname": "blank_width_formula",
+   "fieldtype": "Data",
+   "label": "Blank Width (across deckle)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "second_length_formula",
+   "fieldtype": "Data",
+   "label": "Second Piece Length"
+  },
+  {
+   "fieldname": "second_width_formula",
+   "fieldtype": "Data",
+   "label": "Second Piece Width"
+  },
+  {
+   "fieldname": "formula_help",
+   "fieldtype": "Small Text",
+   "label": "Variables",
+   "default": "L, W, H = internal dimensions; J = joint flap; A = allowance; T = board thickness. Only + - * / and brackets.",
+   "read_only": 1,
+   "no_copy": 0
+  }
+ ],
+ "field_order": [
+  "style_name",
+  "fefco_code",
+  "sales_order_style",
+  "needs_die",
+  "is_active",
+  "col_1",
+  "image",
+  "description",
+  "sec_2",
+  "blank_length_formula",
+  "blank_width_formula",
+  "col_3",
+  "second_length_formula",
+  "second_width_formula",
+  "formula_help"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1
+  },
+  {
+   "role": "Manufacturing User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "track_changes": 1,
+ "autoname": "field:style_name",
+ "naming_rule": "By fieldname"
+}

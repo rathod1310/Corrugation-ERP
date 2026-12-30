@@ -1,0 +1,21 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-26 12:00:00",
+ "modified": "2026-12-26 18:00:00",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Number Card",
+ "name": "Open Box Orders",
+ "label": "Open Box Orders",
+ "document_type": "Sales Order",
+ "function": "Count",
+ "filters_json": "[[\"Sales Order\", \"docstatus\", \"=\", 1], [\"Sales Order\", \"status\", \"not in\", [\"Completed\", \"Closed\"]]]",
+ "dynamic_filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Corrugation",
+ "type": "Document Type",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily"
+}

@@ -1,0 +1,22 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-26 12:00:00",
+ "modified": "2026-12-26 18:00:00",
+ "docstatus": 0,
+ "idx": 0,
+ "doctype": "Print Format",
+ "name": "Box Job Card",
+ "doc_type": "Job Card",
+ "module": "Corrugation",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "html": "{% set wo = frappe.get_doc(\"Work Order\", doc.work_order) %}{% set spec = frappe.get_doc(\"Box Specification\", wo.corr_box_specification) if wo.corr_box_specification else None %}\n<table style=\"width:100%\"><tr><td><h3 style=\"margin:0\">Job Card {{ doc.name }}</h3><div>{{ doc.company }}</div></td><td style=\"text-align:right\"><img style=\"width:24mm\" src=\"data:image/png;base64,{{ get_qr_code(doc.name, scale=4) }}\"></td></tr></table>\n<table class=\"table table-bordered\"><tr><td>Operation</td><td><b>{{ doc.operation }}</b></td><td>Machine</td><td><b>{{ doc.workstation }}</b></td></tr>\n<tr><td>Work Order</td><td>{{ doc.work_order }}</td><td>Sales Order</td><td>{{ wo.sales_order or \"\" }}</td></tr><tr><td>Quantity</td><td><b>{{ doc.for_quantity }}</b></td><td>Plate / Die</td><td>{{ doc.corr_tool or \"\" }}</td></tr></table>\n{% if spec %}<table class=\"table table-bordered\"><tr><td>Box</td><td colspan=\"3\"><b>{{ spec.box_name }}</b> ({{ spec.name }})</td></tr><tr><td>Style / Ply</td><td>{{ spec.box_style }} / {{ spec.ply }} ply</td><td>Internal L x W x H</td><td>{{ spec.length_mm }} x {{ spec.width_mm }} x {{ spec.height_mm }} mm</td></tr>\n<tr><td>Blank</td><td>{{ spec.blank_length_mm }} x {{ spec.blank_width_mm }} mm</td><td>Deckle / Ups</td><td>{{ spec.deckle_mm }} mm / {{ spec.ups }}</td></tr><tr><td>Printing</td><td>{{ spec.print_colours or 0 }} colour</td><td>Joint</td><td>{{ spec.joint_type }}</td></tr></table>\n<table class=\"table table-bordered\"><tr><th>Layer</th><th>Paper</th><th>GSM</th><th>BF</th><th>Flute</th></tr>{% for d in spec.layers %}<tr><td>{{ d.position }}</td><td>{{ d.paper_item }}</td><td>{{ d.gsm }}</td><td>{{ d.bf }}</td><td>{{ d.flute or \"\" }}</td></tr>{% endfor %}</table>\n{% if spec.special_instructions %}<p><b>Instructions:</b> {{ spec.special_instructions | e }}</p>{% endif %}{% endif %}\n<table class=\"table table-bordered\" style=\"height:40mm\"><tr><th>Date</th><th>Shift</th><th>Operator</th><th>Start</th><th>End</th><th>Good</th><th>Rejected</th><th>Waste Kg</th></tr>{% for i in range(4) %}<tr>{% for j in range(8) %}<td>&nbsp;</td>{% endfor %}</tr>{% endfor %}</table>",
+ "disabled": 0,
+ "font_size": 10,
+ "margin_top": 8,
+ "margin_bottom": 8,
+ "margin_left": 8,
+ "margin_right": 8
+}

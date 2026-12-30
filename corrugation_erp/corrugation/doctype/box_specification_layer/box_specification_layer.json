@@ -1,0 +1,111 @@
+{
+ "doctype": "DocType",
+ "name": "Box Specification Layer",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "position",
+   "fieldtype": "Data",
+   "label": "Position",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "paper_item",
+   "fieldtype": "Link",
+   "label": "Paper Reel",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "flute",
+   "fieldtype": "Link",
+   "label": "Flute",
+   "options": "Flute Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gsm",
+   "fieldtype": "Float",
+   "label": "GSM",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "bf",
+   "fieldtype": "Float",
+   "label": "BF",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "take_up",
+   "fieldtype": "Float",
+   "label": "Take-up",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "net_kg",
+   "fieldtype": "Float",
+   "label": "Net Kg / Box",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "gross_kg",
+   "fieldtype": "Float",
+   "label": "Gross Kg / Box",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate / Kg",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount / Box",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 0
+  }
+ ],
+ "field_order": [
+  "position",
+  "paper_item",
+  "flute",
+  "gsm",
+  "bf",
+  "take_up",
+  "net_kg",
+  "gross_kg",
+  "rate",
+  "amount"
+ ],
+ "permissions": [],
+ "istable": 1,
+ "editable_grid": 1
+}

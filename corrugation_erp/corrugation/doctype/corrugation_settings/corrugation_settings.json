@@ -1,0 +1,290 @@
+{
+ "doctype": "DocType",
+ "name": "Corrugation Settings",
+ "module": "Corrugation",
+ "engine": "InnoDB",
+ "custom": 0,
+ "creation": "2026-12-26 12:00:00.000000",
+ "modified": "2026-12-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "row_format": "Dynamic",
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enforce_fifo_valuation",
+   "fieldtype": "Check",
+   "label": "Block Moving Average / LIFO",
+   "default": "1"
+  },
+  {
+   "fieldname": "enforce_fifo_sequence",
+   "fieldtype": "Check",
+   "label": "Enforce Oldest-Reel-First",
+   "default": "1"
+  },
+  {
+   "fieldname": "fifo_approver_role",
+   "fieldtype": "Link",
+   "label": "Exception Approver Role",
+   "options": "Role",
+   "default": "Stock Manager"
+  },
+  {
+   "fieldname": "sec_2",
+   "fieldtype": "Section Break",
+   "label": "Costing"
+  },
+  {
+   "fieldname": "rate_basis",
+   "fieldtype": "Select",
+   "label": "Paper Rate Basis",
+   "options": "Latest Purchase Rate\nOldest FIFO Layer",
+   "default": "Latest Purchase Rate"
+  },
+  {
+   "fieldname": "conversion_rates",
+   "fieldtype": "Table",
+   "label": "Conversion Rates",
+   "options": "Corrugation Conversion Rate"
+  },
+  {
+   "fieldname": "scrap_rates",
+   "fieldtype": "Table",
+   "label": "Scrap Recovery Rates",
+   "options": "Corrugation Scrap Rate"
+  },
+  {
+   "fieldname": "default_margin",
+   "fieldtype": "Percent",
+   "label": "Default Margin %",
+   "default": "12"
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "joint_flap_mm",
+   "fieldtype": "Float",
+   "label": "Joint Flap (mm)",
+   "default": "30"
+  },
+  {
+   "fieldname": "allowance_mm",
+   "fieldtype": "Float",
+   "label": "Blank Allowance (mm)",
+   "default": "10"
+  },
+  {
+   "fieldname": "trim_mm",
+   "fieldtype": "Float",
+   "label": "Minimum Deckle Trim (mm)",
+   "default": "20"
+  },
+  {
+   "fieldname": "sec_4",
+   "fieldtype": "Section Break",
+   "label": "Consumables"
+  },
+  {
+   "fieldname": "glue_item",
+   "fieldtype": "Link",
+   "label": "Corrugation Glue",
+   "options": "Item"
+  },
+  {
+   "fieldname": "glue_gsm",
+   "fieldtype": "Float",
+   "label": "Glue per Fluted Layer (g/sqm)",
+   "default": "12"
+  },
+  {
+   "fieldname": "ink_item",
+   "fieldtype": "Link",
+   "label": "Printing Ink",
+   "options": "Item"
+  },
+  {
+   "fieldname": "ink_gsm",
+   "fieldtype": "Float",
+   "label": "Ink per Colour (g/sqm of printed area)",
+   "default": "2"
+  },
+  {
+   "fieldname": "col_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stitch_item",
+   "fieldtype": "Link",
+   "label": "Stitching Wire",
+   "options": "Item"
+  },
+  {
+   "fieldname": "stitch_gram_per_pin",
+   "fieldtype": "Float",
+   "label": "Wire per Pin (g)",
+   "default": "0.35"
+  },
+  {
+   "fieldname": "stitch_pitch_mm",
+   "fieldtype": "Float",
+   "label": "Pin Pitch (mm)",
+   "default": "70"
+  },
+  {
+   "fieldname": "strap_item",
+   "fieldtype": "Link",
+   "label": "Strapping",
+   "options": "Item"
+  },
+  {
+   "fieldname": "strap_gram_per_bundle",
+   "fieldtype": "Float",
+   "label": "Strap per Bundle (g)",
+   "default": "6"
+  },
+  {
+   "fieldname": "sec_6",
+   "fieldtype": "Section Break",
+   "label": "Warehouses and Accounts"
+  },
+  {
+   "fieldname": "reel_warehouse",
+   "fieldtype": "Link",
+   "label": "Reel Store",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wip_warehouse",
+   "fieldtype": "Link",
+   "label": "WIP",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "fg_warehouse",
+   "fieldtype": "Link",
+   "label": "Finished Goods",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "scrap_warehouse",
+   "fieldtype": "Link",
+   "label": "Scrap Yard",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "col_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scrap_recovery_account",
+   "fieldtype": "Link",
+   "label": "Scrap Recovery Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "freight_item",
+   "fieldtype": "Link",
+   "label": "Freight Service Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "freight_allocation_basis",
+   "fieldtype": "Select",
+   "label": "Freight Allocation Basis",
+   "options": "Weight\nValue\nQuantity",
+   "default": "Weight"
+  }
+ ],
+ "field_order": [
+  "company",
+  "col_1",
+  "enforce_fifo_valuation",
+  "enforce_fifo_sequence",
+  "fifo_approver_role",
+  "sec_2",
+  "rate_basis",
+  "conversion_rates",
+  "scrap_rates",
+  "default_margin",
+  "col_3",
+  "joint_flap_mm",
+  "allowance_mm",
+  "trim_mm",
+  "sec_4",
+  "glue_item",
+  "glue_gsm",
+  "ink_item",
+  "ink_gsm",
+  "col_5",
+  "stitch_item",
+  "stitch_gram_per_pin",
+  "stitch_pitch_mm",
+  "strap_item",
+  "strap_gram_per_bundle",
+  "sec_6",
+  "reel_warehouse",
+  "wip_warehouse",
+  "fg_warehouse",
+  "scrap_warehouse",
+  "col_7",
+  "scrap_recovery_account",
+  "freight_item",
+  "freight_allocation_basis"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Manufacturing Manager",
+   "read": 1,
+   "write": 0
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "write": 0
+  },
+  {
+   "role": "Manufacturing User",
+   "read": 1,
+   "write": 0
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "write": 0
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 0
+  },
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "write": 0
+  }
+ ],
+ "issingle": 1
+}
